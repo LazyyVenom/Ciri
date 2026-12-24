@@ -1,14 +1,32 @@
 # Quick file jobs: "compress this", "make it a PDF"
 
-Started 24 Dec 2026. Design only so far. Timings and a phrase test are still to come.
+Started 24 Dec 2026. Nothing is built. We tested whether Needle 3 picks the right job; timings of the jobs themselves are still to come.
 
 ## The idea
 Select a file in Finder, press the key, and say or type what you want. It's done in about a second.
 
-## We don't need a new model
-A model that turns a file into a PDF isn't needed, because macOS already does that work. The model only has to pick the action, which is the part tiny models are good at. So the job splits in two:
+## The model only picks the job
+macOS already knows how to make a PDF or a zip, so no model has to do that. The model only has to work out which job was meant:
 1. **Understand:** match "make it a pdf" to `convert_to_pdf`.
 2. **Do:** run the matching macOS tool on the selected file.
+
+## Can Needle 3 pick the right job?
+On plain wording, yes. On anything else, not as it ships. We gave it 8 file tools with patterns and 34 typed phrases, all written by us.
+
+| Type of phrase | Right |
+|---|---|
+| Plain ("make it a pdf", "zip this folder") | 15/16 |
+| Casual ("pdf this", "squash this down a bit") | 4/10 |
+| Should do nothing ("print this", "what is in this file") | 3/8 |
+
+It did the wrong job on 11 of the 34. "Delete this file" ran unzip, and "this file is nice" made a zip. All 11 scored below 0.7 confidence. We haven't counted how many right answers a 0.7 cut-off would also block.
+
+What to do about it:
+- **Use the selected file as a clue.** If one photo is selected, merging PDFs and unzipping are impossible, so don't offer them. This needs no model.
+- **Train a small classifier on real phrases**, including many that should do nothing. See [understanding messy commands](../models/understanding-messy-commands.md).
+- **Ask when unsure**, with the top three jobs as buttons.
+
+The script is [run_file_actions.py](../benchmarks/needle-3/run_file_actions.py).
 
 ## First set of jobs
 

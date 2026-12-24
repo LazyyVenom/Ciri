@@ -33,7 +33,7 @@ The fastest free way to get a small thing done, with nothing leaving the device.
 | Benchmarks | [Command matching on other people's phrases](benchmarks/command-matching/README.md) | Measured by us, scripts and data included |
 | Benchmarks | [Apple speech speed test](benchmarks/apple-speech/README.md) | Test code; results are in the speech engines page |
 | Ideas | [Proposed first version](ideas/first-version.md) | Proposal; times mostly estimated |
-| Ideas | [Quick file jobs](ideas/file-jobs.md) | Design only; timings to come |
+| Ideas | [Quick file jobs](ideas/file-jobs.md) | Phrase test by us; timings to come |
 
 ## Not decided yet
 - **Build our own app, or add instant commands to FluidVoice?** Its command mode works by having an AI write Terminal commands. We saw no instant route for simple ones, but haven't read all of its code.

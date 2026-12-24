@@ -34,7 +34,18 @@ These phrases were written by the same person who wrote the patterns. When we ch
 - One person wrote the phrases, the tools and the patterns. Real users will score lower.
 - The sets are small. One phrase moves a score by 3 to 10 points.
 - The patterns were written after seeing the first set's mistakes. The 52 new phrases were written before running the recommended setup, but by the same person.
-- The scripts here were tidied after the results were taken. They have not been re-run in this form yet.
+- **Scores move between runs.** We ran the first setup again two hours later, with the same phrases and code. The Mac was busier.
+
+| First setup | First run | Second run |
+|---|---|---|
+| Plain | 11/16 | 12/16 |
+| Casual | 10/16 | 8/16 |
+| Indirect | 2/12 | 2/12 |
+| Should do nothing | 8/12 | 8/12 |
+| Cut to 8 tools, all types | 27/41 | 24/41 |
+
+  One likely reason is that Needle adds the current time to every request. "Get me up at quarter to seven" became 18:45 when asked at 6 pm. We haven't confirmed that this explains every change.
+- The recommended setup has not been run a second time yet.
 
 ## Run it
 ```sh
@@ -44,6 +55,7 @@ export CACTUS_TELEMETRY=0
 .venv/bin/python run_eight_tools.py
 .venv/bin/python run_recommended_setup.py guide+rules   # or: old, guide
 .venv/bin/python run_recommended_on_first_phrases.py
+.venv/bin/python run_file_actions.py   # file jobs, see ../../ideas/file-jobs.md
 ```
 The first run downloads about 35 MB.
 
