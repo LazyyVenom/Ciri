@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.DS_Store
+research/benchmarks/needle-3/apple-model/apple
+research/benchmarks/needle-3/apple-model/phrases.json
+research/benchmarks/needle-3/apple-model/apple.jsonl
