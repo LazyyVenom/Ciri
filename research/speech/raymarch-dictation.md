@@ -175,6 +175,6 @@ The whole engine is about 1,100 lines of Swift, and FluidAudio does the recognit
 
 ## Useful for our own tool (FluidAudio parts Raymarch does not use)
 
-- **Talking back:** Kokoro, 79.8 ms to make 3.35 s of English speech, one run on an M5 Pro (`Documentation/TTS/Benchmarks.md`, "Live demo"). Its Core ML build is Apache 2.0.
+- **Talking back:** Kokoro, 79.8 ms to make 3.35 s of English speech, one run on an M5 Pro (`Documentation/TTS/Benchmarks.md`, "Live demo"). Its Core ML build is Apache 2.0. But it peaked at 881 MB on that Mac, too much for 8 GB. See [speech engines](speech-engines.md) for lighter choices.
 - **Hands-free stop:** Parakeet EOU, a small streaming model that detects the end of an utterance (`Documentation/Models.md:35`). It uses NVIDIA's Open Model License, not CC BY.
 - **First test to run here:** v3 and Phonon-2 decode time and memory on an A18 Pro, with 2 to 5 s commands.

@@ -48,7 +48,7 @@ What our earlier small test can support (95% range): 30/30 means "88% or better"
 | Needle 3 | 86.0% on Mobile Actions, maker's own [P5]; ours 30/30, 5/12, 6/10 | 84 ms [M, earlier] | 146 MB [M, earlier] | Keep for filling in arguments |
 | Jeff 0.8B (picks from a list) | On voice commands for unseen app screens: 23.8% untuned, 97.0% tuned. "None of these": 89.6% [P6] | 28 ms on an M4 Max [P6]; 74 ms in its docs on an unnamed Mac [P7] | 1.7 GB of weights [P6] | Too big to keep loaded here |
 | Kev 0.8B (same idea) | Could safely automate only 14% of decisions on new sources at a 5% error limit, against 70% for the hosted Jev [P8] | 149 ms new text, 28 ms cached, on an M5 [P8] | 1.5 GB weights, 2.7 GB peak at 8,192 tokens [P9] | Same |
-| Local 2 to 4B model | Llama 8B tuned: 89.8% intent on MASSIVE English, a small BERT 83.8% [P10] | 2B about 29 tokens (word pieces) a second, 4B about 17, on this Mac model (MacBook Neo) (the site estimates these) [P11] | 1.9 GB and 3.4 GB [P11] | Too slow and too big |
+| Local 2 to 4B model | Llama 8B tuned: 89.8% intent on MASSIVE English, a small BERT 83.8% [P10] | 2B about 29 tokens (word pieces) a second, 4B about 17, on a MacBook Neo (the site estimates these) [P11] | 1.9 GB and 3.4 GB [P11] | Too slow and too big |
 | Apple's on-device model | One hobby test, 32 phrases: 71 to 78% raw [P12]. A Vietnamese app: 93% right tool, 63% right facts, 7.2 s [P13] | 0.66 s median; 2.6 to 2.9 s cold on the older beta model [P12] | Held by macOS, not our app [P14] | Optional second opinion |
 
 Why the meaning model wins for 30 to 100 fixed actions:
