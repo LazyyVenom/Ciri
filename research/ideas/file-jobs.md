@@ -1,9 +1,26 @@
 # Quick file jobs: "compress this", "make it a PDF"
 
-Started 24 Dec 2026. Nothing is built. We tested whether Needle 3 picks the right job; timings of the jobs themselves are still to come.
+Started 24 Dec 2026. Nothing is built. We timed the jobs themselves, and tested whether Needle 3 picks the right one.
 
 ## The idea
-Select a file in Finder, press the key, and say or type what you want. It's done in about a second.
+Select a file in Finder, press the key, and say or type what you want.
+
+**It can be done in under a second.** Every job we timed on normal-sized files took about 0.05 to 0.27 seconds. Picking the job with Needle took about 0.08. The hard part is picking the right one.
+
+| Job | Typical time |
+|---|---|
+| Photo to JPEG | 53 ms |
+| Shrink a one-page PDF | 61 ms |
+| Word to plain text, 33 pages | 61 ms |
+| Unzip three photos | 66 ms |
+| Copy the text from an image | 167 ms |
+| Photo to PDF | 186 ms |
+| Get a photo under 500 KB | 229 ms |
+| Merge three PDFs | 249 ms |
+| Zip a folder of three photos | 264 ms |
+| Word to PDF, 33 pages, simple layout | 268 ms |
+
+Full table and limits: [file job timings](../benchmarks/file-jobs/README.md).
 
 ## The model only picks the job
 macOS already knows how to make a PDF or a zip, so no model has to do that. The model only has to work out which job was meant:
@@ -19,7 +36,7 @@ On plain wording, yes. On anything else, not as it ships. We gave it 8 file tool
 | Casual ("pdf this", "squash this down a bit") | 4/10 |
 | Should do nothing ("print this", "what is in this file") | 3/8 |
 
-It did the wrong job on 11 of the 34. "Delete this file" ran unzip, and "this file is nice" made a zip. All 11 scored below 0.7 confidence. We haven't counted how many right answers a 0.7 cut-off would also block.
+It picked the wrong job on 11 of the 34, and on 12 when we ran it again; the scores were the same both times. "Delete this file" picked unzip, and "this file is nice" picked zip. No file was touched, because the test only checks the choice. All the wrong picks scored below 0.7 confidence. We haven't counted how many right answers a 0.7 cut-off would also block.
 
 What to do about it:
 - **Use the selected file as a clue.** If one photo is selected, merging PDFs and unzipping are impossible, so don't offer them. This needs no model.
@@ -48,5 +65,6 @@ The script is [run_file_actions.py](../benchmarks/needle-3/run_file_actions.py).
 
 ## Hard parts
 - **Word, Pages and web files to PDF.** A quick built-in conversion can change the layout. A faithful copy needs the original app, which is slower.
-- **Shrinking PDFs.** The built-in filter can make text and images look poor.
+- **Shrinking PDFs.** The built-in filter took a photo PDF from 3,451 KB to 113 KB. A cut that large probably shows; we haven't compared the pages by eye.
+- **First use of text recognition.** The very first run took 124 seconds on a very busy Mac. Later runs took 0.4 seconds, then 0.17. Load it before it's needed.
 - **It overlaps with macOS.** Finder's right-click menu already offers Compress, Create PDF and Convert Image. The gain is doing it in one step without finding the menu, and doing what the menu doesn't: "shrink this to under 2 MB", or two jobs in one sentence.

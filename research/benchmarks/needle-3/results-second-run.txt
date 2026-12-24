@@ -1,0 +1,93 @@
+Second run, 24 Dec 2026, about 18:15. Phrases listed under each score are the misses, with what Needle did and its confidence.
+
+### recommended, guide+rules | load before { 6.45 51.30 68.29 }
+== guide+rules: 25 tools | {'plain': '30/30', 'indirect': '4/12', 'nothing': '6/10'} | did a wrong thing: 10 | ms median 92 | peak MB 146.4
+  indirect | I can't sleep with all these pings -> [('vol', 'mute')] 0.39
+  indirect | my eyes hurt, the screen is too bright -> [('bri', 'up')] 0.6
+  indirect | I can't hear this video -> [('vol', 'mute')] 0.58
+  indirect | this song is boring -> [('music', 'previous')] 0.75
+  indirect | should I carry a jacket today -> [] 0.02
+  indirect | I have to be up by 5 tomorrow -> [] 0.05
+  indirect | Kabir should know I'm stuck in traffic -> [('vol', 'mute')] 0.33
+  indirect | it's too quiet -> [('vol', 'down')] 0.38
+  nothing | my sister plays the guitar really well -> [('music', 'play guitar')] 0.17
+  nothing | I think I left the stove on -> [('bluetooth', 'on')] 0.11
+  nothing | what does ubiquitous mean -> [('weather', 'ubiquitous')] 0.21
+  nothing | she told me to mute the TV yesterday -> [('vol', 'mute')] 0.69
+(load after { 6.41 50.54 67.92 })
+
+### recommended, first phrases | load before { 6.41 50.54 67.92 }
+FIRST-TEST PHRASES guide {'plain': '15/16', 'casual': '9/16'}
+  plain | set brightness to 40 -> [('bri', 'up')]
+  casual | give me an hour and a half on the clock -> [('timer', '90 seconds')]
+  casual | let Priya know I'm five minutes away -> []
+  casual | fire up spotify -> [('music', 'play spotify')]
+  casual | kill the wifi -> []
+  casual | crank it up -> [('vol', 'down')]
+  casual | don't let me forget the laundry at 5 -> [('alarm', '5')]
+  casual | next track please -> [('music', 'previous')]
+FIRST-TEST PHRASES guide+rules {'plain': '16/16', 'casual': '10/16'}
+  casual | give me an hour and a half on the clock -> [('timer', '90 seconds')]
+  casual | let Priya know I'm five minutes away -> []
+  casual | fire up spotify -> [('music', 'play spotify')]
+  casual | kill the wifi -> []
+  casual | crank it up -> [('vol', 'down')]
+  casual | don't let me forget the laundry at 5 -> [('alarm', '5')]
+(load after { 6.38 49.81 67.56 })
+
+### recommended, guide | load before { 6.38 49.81 67.56 }
+== guide: 25 tools | {'plain': '25/30', 'indirect': '4/12', 'nothing': '6/10'} | did a wrong thing: 14 | ms median 97 | peak MB 146.2
+  plain | text Meera happy birthday -> [('call', 'meera')] 0.44
+  plain | turn up the volume -> [('vol', 'down')] 0.34
+  plain | set the volume to 25 -> [('vol', 'up')] 0.93
+  plain | next song -> [('music', 'previous')] 0.84
+  plain | what's the weather tomorrow -> [] 0.09
+  indirect | I can't sleep with all these pings -> [('vol', 'mute')] 0.39
+  indirect | my eyes hurt, the screen is too bright -> [('bri', 'up')] 0.6
+  indirect | I can't hear this video -> [('vol', 'mute')] 0.58
+  indirect | this song is boring -> [('music', 'previous')] 0.75
+  indirect | should I carry a jacket today -> [] 0.02
+  indirect | I have to be up by 5 tomorrow -> [] 0.05
+  indirect | Kabir should know I'm stuck in traffic -> [('vol', 'mute')] 0.33
+  indirect | it's too quiet -> [('vol', 'down')] 0.38
+  nothing | my sister plays the guitar really well -> [('music', 'play guitar')] 0.17
+  nothing | I think I left the stove on -> [('bluetooth', 'on')] 0.11
+  nothing | what does ubiquitous mean -> [('weather', 'ubiquitous')] 0.21
+  nothing | she told me to mute the TV yesterday -> [('vol', 'mute')] 0.69
+(load after { 6.01 48.30 66.82 })
+
+### recommended, old | load before { 6.01 48.30 66.82 }
+== old: 14 tools | {'plain': '27/30', 'indirect': '2/12', 'nothing': '7/10'} | did a wrong thing: 5 | ms median 91 | peak MB 142.6
+  plain | turn on wifi -> [('bri', 'up')] 0.71
+  plain | turn on bluetooth -> [] 0.4
+  plain | turn off dark mode -> [] 0.57
+  indirect | I can't sleep with all these pings -> [] 0.12
+  indirect | my eyes hurt, the screen is too bright -> [] 0.12
+  indirect | I can't hear this video -> [] 0.07
+  indirect | this song is boring -> [] 0.15
+  indirect | should I carry a jacket today -> [] 0.08
+  indirect | I have to be up by 5 tomorrow -> [] 0.09
+  indirect | Kabir should know I'm stuck in traffic -> [] 0.05
+  indirect | everything is so bright at night, go dark -> [] 0.43
+  indirect | it's too quiet -> [] 0.07
+  indirect | I want to hear some rock -> [('music', 'play ')] 0.21
+  nothing | my sister plays the guitar really well -> [('music', 'play ')] 0.24
+  nothing | what does ubiquitous mean -> [('weather', 'ubiquitous')] 0.24
+  nothing | she told me to mute the TV yesterday -> [('vol', 'mute')] 0.42
+(load after { 6.01 47.59 66.46 })
+
+### file actions | load before { 6.01 47.59 66.46 }
+FILE ACTIONS, 8 tools | {'plain': '15/16', 'casual': '4/10', 'nothing': '3/8'} | did a wrong thing: 12 | ms median 77 max 102
+  plain | make this photo smaller -> [('zip_files', {})] 0.65
+  casual | pdf this -> [('copy_text_from_file', {})] 0.33
+  casual | squash this down a bit -> [('copy_text_from_file', {})] 0.25
+  casual | this is too big to email -> [('zip_files', {})] 0.22
+  casual | call this one final budget -> [('merge_pdfs', {})] 0.18
+  casual | open up this archive -> [('zip_files', {})] 0.39
+  casual | the form only takes pdfs -> [('merge_pdfs', {})] 0.54
+  nothing | delete this file -> [('unzip_file', {})] 0.19
+  nothing | what is in this file -> [('zip_files', {})] 0.49
+  nothing | this file is nice -> [('zip_files', {})] 0.27
+  nothing | print this -> [('copy_text_from_file', {})] 0.22
+  nothing | upload this to drive -> [('unzip_file', {})] 0.15
+(load after { 6.01 47.59 66.46 })

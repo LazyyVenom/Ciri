@@ -34,18 +34,37 @@ These phrases were written by the same person who wrote the patterns. When we ch
 - One person wrote the phrases, the tools and the patterns. Real users will score lower.
 - The sets are small. One phrase moves a score by 3 to 10 points.
 - The patterns were written after seeing the first set's mistakes. The 52 new phrases were written before running the recommended setup, but by the same person.
-- **Scores move between runs.** We ran the first setup again two hours later, with the same phrases and code. The Mac was busier.
 
-| First setup | First run | Second run |
+## Answers change with the time of day
+Needle adds the current time to every request, and that alone changes some answers. With the clock fixed, repeat runs were identical. At other times, 5 to 7 of the 56 first-set answers changed.
+
+| First setup, clock set to | Plain | Casual | Indirect | Do nothing |
+|---|---|---|---|---|
+| 16:02 (run twice, same answers) | 11/16 | 10/16 | 2/12 | 8/12 |
+| 17:53 | 12/16 | 8/16 | 2/12 | 8/12 |
+| 08:00 | 11/16 | 9/16 | 2/12 | 8/12 |
+| 23:30 | 12/16 | 9/16 | 2/12 | 9/12 |
+
+- Some of this is sensible. At 17:53, "get me up at quarter to seven" became 18:45, which our check marks as wrong.
+- Some isn't. The time shouldn't affect "turn on dark mode", but it did.
+- **For any future test:** fix the clock, or run at several times and report the range. `run_clock_check.py` does this.
+
+## Second run
+We ran everything again about two and a half hours later. The main result held.
+
+| | First run | Second run |
 |---|---|---|
-| Plain | 11/16 | 12/16 |
-| Casual | 10/16 | 8/16 |
-| Indirect | 2/12 | 2/12 |
-| Should do nothing | 8/12 | 8/12 |
-| Cut to 8 tools, all types | 27/41 | 24/41 |
+| Recommended setup, plain (both sets) | 46/46 | 46/46 |
+| Recommended setup, casual | 10/16 | 10/16 |
+| Recommended setup, indirect | 5/12 | 4/12 |
+| Recommended setup, should do nothing | 6/10 | 6/10 |
+| Recommended setup, wrong actions in 52 new phrases | 9 | 10 |
+| Narrow tools without patterns, plain (both sets) | 41/46 | 40/46 |
+| First setup, plain new phrases | 28/30 | 27/30 |
+| First setup cut to 8 tools, all types | 27/41 | 24/41 |
+| Recommended setup, median time | 84 ms | 92 ms |
 
-  One likely reason is that Needle adds the current time to every request. "Get me up at quarter to seven" became 18:45 when asked at 6 pm. We haven't confirmed that this explains every change.
-- The recommended setup has not been run a second time yet.
+Every miss in the recommended setup's second run is in [results-second-run.txt](results-second-run.txt).
 
 ## Run it
 ```sh
@@ -55,6 +74,7 @@ export CACTUS_TELEMETRY=0
 .venv/bin/python run_eight_tools.py
 .venv/bin/python run_recommended_setup.py guide+rules   # or: old, guide
 .venv/bin/python run_recommended_on_first_phrases.py
+.venv/bin/python run_clock_check.py
 .venv/bin/python run_file_actions.py   # file jobs, see ../../ideas/file-jobs.md
 ```
 The first run downloads about 35 MB.
