@@ -36,7 +36,7 @@ These phrases were written by the same person who wrote the patterns. When we ch
 - The patterns were written after seeing the first set's mistakes. The 52 new phrases were written before running the recommended setup, but by the same person.
 
 ## Answers change with the time of day
-Needle adds the current time to every request, and that alone changes some answers. With the clock fixed, repeat runs were identical. At other times, 5 to 7 of the 56 first-set answers changed.
+Needle adds the current time to every request, and that alone changes some answers. With the clock fixed, repeat runs were identical. At other times, 3 to 7 of the 56 first-set answers changed.
 
 | First setup, clock set to | Plain | Casual | Indirect | Do nothing |
 |---|---|---|---|---|

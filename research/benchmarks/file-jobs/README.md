@@ -25,7 +25,7 @@ Timed separately, with a different script that isn't included here:
 - The text image was clean, printed English. Photos of paper will do worse.
 - Times cover the job only, not hearing the request or picking the job.
 - On a very busy Mac everything was slower. Zipping took 1.4 seconds, and the very first text recognition took 124 seconds.
-- We didn't compare the shrunk PDF with the original by eye.
+- The built-in PDF filter cut the photo from 4,032 to 892 pixels wide. That's too much for printing.
 - Video wasn't tested.
 
 ## Run it

@@ -65,6 +65,6 @@ The script is [run_file_actions.py](../benchmarks/needle-3/run_file_actions.py).
 
 ## Hard parts
 - **Word, Pages and web files to PDF.** A quick built-in conversion can change the layout. A faithful copy needs the original app, which is slower.
-- **Shrinking PDFs.** The built-in filter took a photo PDF from 3,451 KB to 113 KB. A cut that large probably shows; we haven't compared the pages by eye.
+- **Shrinking PDFs.** The built-in filter took a photo PDF from 3,451 KB to 113 KB. It did that by cutting the photo from 4,032 to 892 pixels wide. That's fine on screen but poor for printing, so we need our own gentler setting.
 - **First use of text recognition.** The very first run took 124 seconds on a very busy Mac. Later runs took 0.4 seconds, then 0.17. Load it before it's needed.
 - **It overlaps with macOS.** Finder's right-click menu already offers Compress, Create PDF and Convert Image. The gain is doing it in one step without finding the menu, and doing what the menu doesn't: "shrink this to under 2 MB", or two jobs in one sentence.
